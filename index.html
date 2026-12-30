@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>치료사 시간표 분석</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#edf4f2;color:#182e2a;font:16px/1.65 "Malgun Gothic",system-ui,sans-serif}main{max-width:940px;margin:auto;padding:32px 20px 64px}header{background:#123b33;color:white;padding:clamp(24px,6vw,56px);border-radius:24px}h1{font-size:clamp(28px,5vw,48px);line-height:1.2;margin:12px 0}header p{color:#cde5dd}a{color:inherit;text-underline-offset:4px}nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:22px}section{margin-top:20px;padding:24px;background:white;border:1px solid #d6e5e0;border-radius:18px}h2{margin:0 0 12px;font-size:23px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:0}.metrics div{background:#eef6f3;padding:12px 16px;border-radius:12px}.metrics dd{margin:0;color:#135b49;font-size:28px;font-weight:700}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:8px;border-bottom:1px solid #dce9e4}caption{text-align:left;font-weight:700}.scroll{overflow-x:auto}footer{margin-top:18px;color:#425d55;font-size:.88rem}
+*{box-sizing:border-box}body{margin:0;background:#edf3fa;color:#182d46;font:16px/1.65 "Malgun Gothic",system-ui,sans-serif}main{max-width:940px;margin:auto;padding:32px 20px 64px}:root{--primary:#004690}header{background:var(--primary);color:white;padding:clamp(24px,6vw,56px);border-radius:24px}h1{font-size:clamp(28px,5vw,48px);line-height:1.2;margin:12px 0}header p{color:#d4e6fa}a{color:inherit;text-underline-offset:4px}nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:22px}section{margin-top:20px;padding:24px;background:white;border:1px solid #d6e3f0;border-radius:18px}h2{margin:0 0 12px;font-size:23px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:0}.metrics div{background:#eef5fc;padding:12px 16px;border-radius:12px}.metrics dd{margin:0;color:var(--primary);font-size:28px;font-weight:700}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:8px;border-bottom:1px solid #dce7f2}caption{text-align:left;font-weight:700}.scroll{overflow-x:auto}footer{margin-top:18px;color:#425d79;font-size:.88rem}
 </style>
 <main>
 <header>
@@ -23,7 +23,7 @@
 <section id="assignments">
 <h2>배정 목록</h2>
 <form id="filters" aria-label="배정 목록 필터">
-<style>#filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end}#filters label{display:grid;gap:4px}#filters select,#filters button{font:inherit;color:inherit;background:white;border:1px solid #65857b;border-radius:8px;padding:6px 10px}#filters button{cursor:pointer}#assignments .scroll{max-height:440px}#assignments thead{position:sticky;top:0;background:#eef6f3}#filter-status{margin-bottom:6px}</style>
+<style>#filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end}#filters label{display:grid;gap:4px}#filters select,#filters button{font:inherit;color:inherit;background:white;border:1px solid #657e9b;border-radius:8px;padding:6px 10px}#filters button{cursor:pointer}#assignments .scroll{max-height:440px}#assignments thead{position:sticky;top:0;background:#eef5fc}#filter-status{margin-bottom:6px}</style>
 <label>치료사 <select name="therapist"><option value="">전체</option></select></label>
 <label>시간 <select name="time"><option value="">전체</option></select></label>
 <label>유형 <select name="type"><option value="">전체</option></select></label>
