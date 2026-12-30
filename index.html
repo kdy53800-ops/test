@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>치료사 시간표 분석</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f2;color:#182e2a;font:16px/1.65 "Malgun Gothic",system-ui,sans-serif}main{max-width:940px;margin:auto;padding:32px 20px 64px}header{background:#123b33;color:white;padding:clamp(24px,6vw,56px);border-radius:24px}h1{font-size:clamp(28px,5vw,48px);line-height:1.2;margin:12px 0}header p{color:#cde5dd}a{color:inherit;text-underline-offset:4px}nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:22px}section{margin-top:20px;padding:24px;background:white;border:1px solid #d6e5e0;border-radius:18px}h2{margin:0 0 12px;font-size:23px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:0}.metrics div{background:#eef6f3;padding:12px 16px;border-radius:12px}.metrics dd{margin:0;color:#135b49;font-size:28px;font-weight:700}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:8px;border-bottom:1px solid #dce9e4}caption{text-align:left;font-weight:700}.scroll{overflow-x:auto}footer{margin-top:18px;color:#425d55;font-size:.88rem}
+</style>
+<main>
+<header>
+<div>생활치료실 · 2026년 12월 28일 예시</div>
+<h1>치료사 시간표 분석</h1>
+<p>치료 배정 92건 중 90건을 실시했습니다. 미확인은 없으며, 미실시 2건은 사유가 비어 있습니다.</p>
+<a href="./치료사_시간표_데이터기반_예시%20(1).xlsx">원본 엑셀 파일 열기</a>
+<nav aria-label="목차"><a href="#summary">배정 현황</a><a href="#assignments">배정 목록</a><a href="#follow-up">미실시 확인</a><a href="#sheets">시트 안내</a><a href="#notes">운영 참고</a></nav>
+</header>
+<section id="summary">
+<h2>배정 현황</h2>
+<dl class="metrics"><div><dt>전체 배정</dt><dd>106건</dd></div><div><dt>치료 배정</dt><dd>92건</dd></div><div><dt>실시율</dt><dd>97.8%</dd></div><div><dt>환자 수</dt><dd>74명</dd></div></dl>
+<p>치료사 9명이 실시 90건, 미실시 2건을 기록했습니다. 집계 제외 14건은 오후코디 6건, 단축근무 6건, 업무 2건입니다.</p>
+<p>배정이 가장 많은 치료 유형은 SⅢ 26건, S 22건, AⅢ 16건입니다. 세 유형이 전체 치료 배정의 약 70%를 차지합니다.</p>
+</section>
+<section id="assignments">
+<h2>배정 목록</h2>
+<form id="filters" aria-label="배정 목록 필터">
+<style>#filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end}#filters label{display:grid;gap:4px}#filters select,#filters button{font:inherit;color:inherit;background:white;border:1px solid #65857b;border-radius:8px;padding:6px 10px}#filters button{cursor:pointer}#assignments .scroll{max-height:440px}#assignments thead{position:sticky;top:0;background:#eef6f3}#filter-status{margin-bottom:6px}</style>
+<label>치료사 <select name="therapist"><option value="">전체</option></select></label>
+<label>시간 <select name="time"><option value="">전체</option></select></label>
+<label>유형 <select name="type"><option value="">전체</option></select></label>
+<label>결과 <select name="result"><option value="">전체</option></select></label>
+<button type="reset">필터 초기화</button>
+</form>
+<p id="filter-status" role="status"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="배정 검색 결과">
+<table aria-label="배정 검색 결과"><thead><tr><th scope="col">시간</th><th scope="col">치료사</th><th scope="col">유형</th><th scope="col">결과</th></tr></thead><tbody id="assignment-rows"></tbody></table>
+</div>
+<noscript>배정 목록 필터를 사용하려면 브라우저에서 JavaScript를 활성화하세요.</noscript>
+</section>
+<section id="follow-up">
+<h2>미실시 확인</h2>
+<div class="scroll"><table><caption>사유 미입력 2건</caption><thead><tr><th scope="col">시간</th><th scope="col">치료사</th><th scope="col">유형</th><th scope="col">확인처리 셀</th></tr></thead><tbody><tr><td>08:30</td><td>k치료사</td><td>S</td><td>H42</td></tr><tr><td>09:00</td><td>b치료사</td><td>CA</td><td>H19</td></tr></tbody></table></div>
+<p>대시보드의 배정 점검과 배정 없는 확인은 각각 0건입니다. 미실시 사유 누락은 확인처리 시트에 별도로 표시됩니다.</p>
+</section>
+<section id="sheets">
+<h2>시트 안내</h2>
+<table><thead><tr><th scope="col">시트</th><th scope="col">역할</th></tr></thead><tbody>
+<tr><th scope="row">배정내역</th><td>날짜, 시간, 치료사, 환자 및 치료 유형 입력</td></tr>
+<tr><th scope="row">확인처리</th><td>실시·미실시 결과와 사유 입력</td></tr>
+<tr><th scope="row">시간표</th><td>선택 날짜의 치료사별 일정 조회</td></tr>
+<tr><th scope="row">미완료 현황</th><td>미확인·미실시 항목 조회</td></tr>
+<tr><th scope="row">대시보드</th><td>기간별 건수, 실시율 및 점검 지표 집계</td></tr>
+<tr><th scope="row">차트</th><td>대시보드의 결과 시각화</td></tr>
+<tr><th scope="row">기준정보</th><td>치료사, 시간대, 유형 및 기준월 관리</td></tr>
+<tr><th scope="row">사용법·주의사항</th><td>입력 절차와 운영 시 주의사항 안내</td></tr>
+</tbody></table>
+</section>
+<section id="notes">
+<h2>운영 참고</h2>
+<ul><li>배정내역과 확인처리는 행 번호로 연결됩니다. 배정 행을 정렬하거나 삭제하면 확인 결과가 다른 환자에게 연결될 수 있습니다.</li><li>환자 수는 이름 기준이므로 동명이인은 한 명으로 집계됩니다.</li><li>날짜는 예시용으로 지정됐으며, 집계 범위는 하루입니다.</li></ul>
+</section>
+<footer>이 페이지는 분석 시점의 엑셀 수치를 담고 있습니다. 원본을 수정하면 페이지 수치는 별도로 갱신해야 합니다.</footer>
+</main>
+<script type="application/json" id="assignment-data">[{"time":"08:30","therapist":"c치료사","type":"업무","result":"집계 제외"},{"time":"09:00","therapist":"c치료사","type":"업무","result":"집계 제외"},{"time":"09:35","therapist":"c치료사","type":"SⅢ","result":"실시"},{"time":"10:05","therapist":"c치료사","type":"A1","result":"실시"},{"time":"10:40","therapist":"c치료사","type":"C2","result":"실시"},{"time":"11:10","therapist":"c치료사","type":"SⅢ","result":"실시"},{"time":"11:45","therapist":"c치료사","type":"A1","result":"실시"},{"time":"13:20","therapist":"c치료사","type":"오후코디","result":"집계 제외"},{"time":"13:50","therapist":"c치료사","type":"오후코디","result":"집계 제외"},{"time":"14:25","therapist":"c치료사","type":"오후코디","result":"집계 제외"},{"time":"14:55","therapist":"c치료사","type":"오후코디","result":"집계 제외"},{"time":"15:30","therapist":"c치료사","type":"오후코디","result":"집계 제외"},{"time":"16:00","therapist":"c치료사","type":"오후코디","result":"집계 제외"},{"time":"08:30","therapist":"b치료사","type":"AⅢ","result":"실시"},{"time":"09:00","therapist":"b치료사","type":"CA","result":"미실시"},{"time":"09:35","therapist":"b치료사","type":"SⅢ","result":"실시"},{"time":"10:40","therapist":"b치료사","type":"CA","result":"실시"},{"time":"11:10","therapist":"b치료사","type":"SⅢ","result":"실시"},{"time":"11:45","therapist":"b치료사","type":"SⅢ","result":"실시"},{"time":"13:20","therapist":"b치료사","type":"C2","result":"실시"},{"time":"13:50","therapist":"b치료사","type":"SⅢ","result":"실시"},{"time":"14:55","therapist":"b치료사","type":"CA","result":"실시"},{"time":"15:30","therapist":"b치료사","type":"C2","result":"실시"},{"time":"16:00","therapist":"b치료사","type":"A1","result":"실시"},{"time":"08:30","therapist":"t치료사","type":"AⅢ","result":"실시"},{"time":"09:00","therapist":"t치료사","type":"SⅢ","result":"실시"},{"time":"09:35","therapist":"t치료사","type":"S","result":"실시"},{"time":"10:05","therapist":"t치료사","type":"AⅢ","result":"실시"},{"time":"10:40","therapist":"t치료사","type":"AⅢ","result":"실시"},{"time":"11:10","therapist":"t치료사","type":"S","result":"실시"},{"time":"11:45","therapist":"t치료사","type":"SⅢ","result":"실시"},{"time":"13:20","therapist":"t치료사","type":"단축근무","result":"집계 제외"},{"time":"13:50","therapist":"t치료사","type":"단축근무","result":"집계 제외"},{"time":"14:25","therapist":"t치료사","type":"단축근무","result":"집계 제외"},{"time":"14:55","therapist":"t치료사","type":"단축근무","result":"집계 제외"},{"time":"15:30","therapist":"t치료사","type":"단축근무","result":"집계 제외"},{"time":"16:00","therapist":"t치료사","type":"단축근무","result":"집계 제외"},{"time":"08:30","therapist":"k치료사","type":"S","result":"미실시"},{"time":"09:00","therapist":"k치료사","type":"S","result":"실시"},{"time":"09:35","therapist":"k치료사","type":"C2","result":"실시"},{"time":"10:05","therapist":"k치료사","type":"SⅢ","result":"실시"},{"time":"10:40","therapist":"k치료사","type":"CA","result":"실시"},{"time":"11:45","therapist":"k치료사","type":"A","result":"실시"},{"time":"13:20","therapist":"k치료사","type":"S","result":"실시"},{"time":"13:50","therapist":"k치료사","type":"SⅢ","result":"실시"},{"time":"14:25","therapist":"k치료사","type":"A1","result":"실시"},{"time":"14:55","therapist":"k치료사","type":"AⅢ","result":"실시"},{"time":"08:30","therapist":"r치료사","type":"SⅢ","result":"실시"},{"time":"09:00","therapist":"r치료사","type":"SⅢ","result":"실시"},{"time":"09:35","therapist":"r치료사","type":"CA","result":"실시"},{"time":"10:40","therapist":"r치료사","type":"S","result":"실시"},{"time":"11:10","therapist":"r치료사","type":"S","result":"실시"},{"time":"11:45","therapist":"r치료사","type":"AⅢ","result":"실시"},{"time":"13:20","therapist":"r치료사","type":"AⅢ","result":"실시"},{"time":"13:50","therapist":"r치료사","type":"S","result":"실시"},{"time":"14:55","therapist":"r치료사","type":"S","result":"실시"},{"time":"15:30","therapist":"r치료사","type":"CA","result":"실시"},{"time":"16:00","therapist":"r치료사","type":"S","result":"실시"},{"time":"08:30","therapist":"w치료사","type":"CA","result":"실시"},{"time":"09:00","therapist":"w치료사","type":"AⅢ","result":"실시"},{"time":"10:40","therapist":"w치료사","type":"SⅢ","result":"실시"},{"time":"11:10","therapist":"w치료사","type":"AⅢ","result":"실시"},{"time":"11:45","therapist":"w치료사","type":"SⅢ","result":"실시"},{"time":"13:20","therapist":"w치료사","type":"SⅢ","result":"실시"},{"time":"13:50","therapist":"w치료사","type":"SⅢ","result":"실시"},{"time":"14:25","therapist":"w치료사","type":"A1","result":"실시"},{"time":"14:55","therapist":"w치료사","type":"C2","result":"실시"},{"time":"15:30","therapist":"w치료사","type":"S","result":"실시"},{"time":"16:00","therapist":"w치료사","type":"S","result":"실시"},{"time":"08:30","therapist":"o치료사","type":"AⅢ","result":"실시"},{"time":"09:00","therapist":"o치료사","type":"S","result":"실시"},{"time":"09:35","therapist":"o치료사","type":"A1","result":"실시"},{"time":"10:05","therapist":"o치료사","type":"S","result":"실시"},{"time":"10:40","therapist":"o치료사","type":"AⅢ","result":"실시"},{"time":"11:10","therapist":"o치료사","type":"A1","result":"실시"},{"time":"11:45","therapist":"o치료사","type":"S","result":"실시"},{"time":"13:20","therapist":"o치료사","type":"A1Ⅲ","result":"실시"},{"time":"13:50","therapist":"o치료사","type":"C2","result":"실시"},{"time":"14:25","therapist":"o치료사","type":"SⅢ","result":"실시"},{"time":"14:55","therapist":"o치료사","type":"C2","result":"실시"},{"time":"15:30","therapist":"o치료사","type":"C2","result":"실시"},{"time":"16:00","therapist":"o치료사","type":"SⅢ","result":"실시"},{"time":"08:30","therapist":"q치료사","type":"AⅢ","result":"실시"},{"time":"09:00","therapist":"q치료사","type":"AⅢ","result":"실시"},{"time":"09:35","therapist":"q치료사","type":"SⅢ","result":"실시"},{"time":"10:05","therapist":"q치료사","type":"CA","result":"실시"},{"time":"11:10","therapist":"q치료사","type":"SⅢ","result":"실시"},{"time":"11:45","therapist":"q치료사","type":"SⅢ","result":"실시"},{"time":"13:20","therapist":"q치료사","type":"SⅢ","result":"실시"},{"time":"13:50","therapist":"q치료사","type":"S","result":"실시"},{"time":"14:25","therapist":"q치료사","type":"SⅢ","result":"실시"},{"time":"14:55","therapist":"q치료사","type":"SⅢ","result":"실시"},{"time":"15:30","therapist":"q치료사","type":"A1","result":"실시"},{"time":"16:00","therapist":"q치료사","type":"SⅢ","result":"실시"},{"time":"08:30","therapist":"y치료사","type":"AⅢ","result":"실시"},{"time":"09:00","therapist":"y치료사","type":"CA","result":"실시"},{"time":"09:35","therapist":"y치료사","type":"S","result":"실시"},{"time":"10:05","therapist":"y치료사","type":"S","result":"실시"},{"time":"10:40","therapist":"y치료사","type":"AⅢ","result":"실시"},{"time":"11:10","therapist":"y치료사","type":"S","result":"실시"},{"time":"11:45","therapist":"y치료사","type":"A1","result":"실시"},{"time":"13:20","therapist":"y치료사","type":"AⅢ","result":"실시"},{"time":"13:50","therapist":"y치료사","type":"S","result":"실시"},{"time":"14:55","therapist":"y치료사","type":"S","result":"실시"},{"time":"15:30","therapist":"y치료사","type":"S","result":"실시"},{"time":"16:00","therapist":"y치료사","type":"SⅢ","result":"실시"}]</script>
+<script>
+const assignments = JSON.parse(document.getElementById('assignment-data').textContent);
+const filterForm = document.getElementById('filters');
+const fields = [...filterForm.querySelectorAll('select')];
+const columns = ['time', 'therapist', 'type', 'result'];
+const rows = document.getElementById('assignment-rows');
+const statusLine = document.getElementById('filter-status');
+assignments.sort((a, b) => a.time.localeCompare(b.time) || a.therapist.localeCompare(b.therapist, 'ko'));
+for (const field of fields) {
+  const values = field.name === 'result'
+    ? ['실시', '미실시', '미확인', '집계 제외']
+    : [...new Set(assignments.map(record => record[field.name]))].sort((a, b) => a.localeCompare(b, 'ko'));
+  for (const value of values) field.add(new Option(value, value));
+}
+function renderAssignments() {
+  const matches = assignments.filter(record => fields.every(field => !field.value || record[field.name] === field.value));
+  statusLine.textContent = `전체 ${assignments.length}건 중 ${matches.length}건`;
+  rows.replaceChildren();
+  for (const record of matches) {
+    const row = rows.insertRow();
+    for (const column of columns) row.insertCell().textContent = record[column];
+  }
+  if (!matches.length) {
+    const cell = rows.insertRow().insertCell();
+    cell.colSpan = columns.length;
+    cell.textContent = '조건에 맞는 배정이 없습니다.';
+  }
+}
+filterForm.addEventListener('change', renderAssignments);
+filterForm.addEventListener('reset', () => setTimeout(renderAssignments, 0));
+renderAssignments();
+</script>
+</html>
+
